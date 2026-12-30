@@ -1,0 +1,283 @@
+{
+  "entities": {
+    "Property": {
+      "title": "Property",
+      "description": "A residential real estate listing displayed publicly and managed exclusively by the verified admin.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Listing headline title."
+        },
+        "address": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160,
+          "description": "Street address."
+        },
+        "area": {
+          "type": "string",
+          "enum": ["Summerlin", "Desert Shores", "Summerlin North"],
+          "description": "Primary community location."
+        },
+        "cityState": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "City, state, and ZIP code."
+        },
+        "price": {
+          "type": "number",
+          "description": "Sale price or monthly rent in USD."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["For Sale", "For Rent"],
+          "description": "Listing transaction status."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["House", "Condo", "Townhome", "Estate"],
+          "description": "Property architectural category."
+        },
+        "beds": {
+          "type": "number",
+          "description": "Number of bedrooms."
+        },
+        "baths": {
+          "type": "number",
+          "description": "Number of bathrooms."
+        },
+        "sqft": {
+          "type": "number",
+          "description": "Interior square footage."
+        },
+        "lotSqft": {
+          "type": "number",
+          "description": "Lot square footage or null for condominiums."
+        },
+        "yearBuilt": {
+          "type": "number",
+          "description": "Year constructed."
+        },
+        "hoaMonthly": {
+          "type": "number",
+          "description": "Monthly HOA fee in USD."
+        },
+        "daysOnMarket": {
+          "type": "number",
+          "description": "Days listed on market."
+        },
+        "openHouse": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional open house schedule string."
+        },
+        "image": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "description": "Primary cover image path or HTTPS URL."
+        },
+        "images": {
+          "type": "array",
+          "description": "Bounded gallery list (max 10) of image paths or HTTPS URLs."
+        },
+        "imageAlt": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Accessible image alt text."
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Concise listing description."
+        },
+        "highlights": {
+          "type": "array",
+          "description": "Bounded list (max 12) of feature highlights."
+        },
+        "agentId": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Assigned agent identifier."
+        },
+        "featured": {
+          "type": "boolean",
+          "description": "Whether the property appears in Featured Properties."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "title",
+        "address",
+        "area",
+        "cityState",
+        "price",
+        "status",
+        "type",
+        "beds",
+        "baths",
+        "sqft",
+        "yearBuilt",
+        "hoaMonthly",
+        "daysOnMarket",
+        "image",
+        "images",
+        "imageAlt",
+        "summary",
+        "highlights",
+        "agentId",
+        "featured",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "Private customer inquiry (tour request, direct agent message, or sell valuation request) readable and updatable only by the verified admin.",
+      "type": "object",
+      "properties": {
+        "inquiryType": {
+          "type": "string",
+          "enum": ["tour", "message", "sell"],
+          "description": "Source category of the inquiry."
+        },
+        "propertyId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Optional related property ID."
+        },
+        "propertyTitle": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Optional related property title."
+        },
+        "area": {
+          "type": "string",
+          "maxLength": 64,
+          "description": "Optional location area."
+        },
+        "propertyType": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Optional property type for sell valuations."
+        },
+        "beds": {
+          "type": "string",
+          "maxLength": 16,
+          "description": "Optional bedroom count string for sell valuations."
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Optional property address for sell valuations."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100,
+          "description": "Customer full name."
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Customer email address."
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Customer phone number."
+        },
+        "date": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "Preferred showing date."
+        },
+        "tourFormat": {
+          "type": "string",
+          "maxLength": 32,
+          "description": "In-Person or Live Video."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 1000,
+          "description": "Customer message or notes."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "confirmed", "completed", "cancelled"],
+          "description": "Workflow state controlled exclusively by the admin."
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Private notes written by the admin."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when submitted."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated."
+        }
+      },
+      "required": [
+        "inquiryType",
+        "name",
+        "email",
+        "phone",
+        "notes",
+        "status",
+        "adminNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Read-only admin authorization lookup record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "active": {
+          "type": "boolean"
+        }
+      },
+      "required": ["email", "active"]
+    }
+  },
+  "firestore": {
+    "/properties/{propertyId}": {
+      "schema": { "$ref": "#/entities/Property" },
+      "description": "Publicly readable real estate listings; writable solely by the verified admin."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/Inquiry" },
+      "description": "Public create for buyer/seller inquiries (status locked to pending); read, confirm/update, and delete strictly restricted to the verified admin."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Trusted RBAC allowlist documents. Clients may only read their own record and never write."
+    }
+  }
+}

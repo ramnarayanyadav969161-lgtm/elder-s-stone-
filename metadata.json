@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Stone Realty",
+  "description": "Residential real estate showcase featuring curated property listings, an interactive neighborhood map explorer, and a live mortgage estimator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
